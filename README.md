@@ -1,4 +1,4 @@
-# Assembly++
+# Assembly++ (`assemblypp.inc`)
 
 A 16-bit Real Mode macro language for **NASM** and **QEMU** that lets you build bootable operating systems with clean, readable commands instead of raw BIOS numbers and hex codes.
 
@@ -148,4 +148,4 @@ PADBOOT
 | `DISKREAD sector, count, buffer` | `3` | Reads `count` sectors starting at `sector` (cylinder `0`, head `0`) into `buffer` via `int 0x13` (`ah = 0x02`). |
 | `HALT` | `0` | Disables interrupts and halts the CPU (`cli`, `hlt`, `jmp $-1`). |
 | `REBOOT` | `0` | Performs a far jump to `0xFFFF:0x0000` to reboot the machine. |
-| `PADBOOT` | `0` | Emits runtime helpers (`_rt_print`, `_rt_print_uint`, `_rt_strcpy`, `_rt_strcat`, `_rt_readline`, `_rt_flushkeys`), pads to 510 bytes, and appends boot signature `0xAA55`.|
+| `PADBOOT` | `0` | Emits runtime helpers (`_rt_print`, `_rt_print_uint`, `_rt_strcpy`, `_rt_strcat`, `_rt_readline`, `_rt_flushkeys`), pads to 510 bytes, and appends boot signature `0xAA55`. |
